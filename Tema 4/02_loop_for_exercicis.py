@@ -4,8 +4,7 @@
 
 # Exercici 1: Imprimir números parells
 # Imprimeix tots els números parells del 2 al 20 (inclosos) fent servir un bucle for.
-
-for numero in range(2, 21, 2):  # rang(inici, fi, pas)
+for numero in range(2, 21, 2):
   print(numero)
 
 # Exercici 2: Calcular la mitjana d'una llista
@@ -13,41 +12,84 @@ for numero in range(2, 21, 2):  # rang(inici, fi, pas)
 # numeros = [10, 20, 30, 40, 50]
 # Calcula la mitjana dels números fent servir un bucle for.
 numeros = [10, 20, 30, 40, 50]
+suma = 0
+for numero in numeros:
+  suma += numero
+mitjana = suma / len(numeros)
+print(f"La mitjana és: {mitjana}")
   
-
 # Exercici 3: Buscar el màxim d'una llista
 # Donada la llista de números següent:
 # numeros = [15, 5, 25, 10, 20]
 # Troba el número màxim de la llista fent servir un bucle for.
+numeros = [15, 5, 25, 10, 20]
+max = numeros[0]
+for num in numeros:
+    if max<num:
+        max = num
+print(f"El nombre més alt és {max}.")
 
 # Exercici 4: Filtrar cadenes per longitud
 # Donada la llista de paraules següent:
 # paraules = ["casa", "arbre", "sol", "elefant", "lluna"]
 # Crea una llista nova que contingui només les paraules amb més de 5 lletres
 # fent servir un bucle for i list comprehension.
+paraules = ["casa", "arbre", "sol", "elefant", "lluna"]
+paraules_5 = [paraula for paraula in paraules if len(paraula) > 5]
+print(paraules_5)
 
 # Exercici 5: Comptar paraules que comencen per una lletra
 # Donada la llista de paraules següent:
 # paraules = ["casa", "arbre", "sol", "elefant", "lluna", "cotxe"]
 # Demana a l'usuari que introdueixi una lletra.
 # Compta quantes paraules de la llista comencen per aquesta lletra (sense diferenciar majúscules/minúscules).
-
+paraules = ["casa", "arbre", "sol", "elefant", "lluna", "cotxe"]
+lletra = input("Introdueix una lletra: ").lower()
+comptador = 0
+for paraula in paraules:
+  if paraula.lower().startswith(lletra):
+    comptador += 1
+if comptador == 1:
+  print(f"Hi ha {comptador} paraula que comença amb la lletra {lletra}.")
+else:
+  print(f"Hi ha {comptador} paraules que comencen amb la lletra {lletra}.")
 # Exercici 6: Mesures de tensió d'un sensor
 # Durant una prova s'han registrat les tensions següents (en volts):
 # tensions = [4.8, 5.0, 5.1, 4.9, 5.2]
 # Fent servir un bucle for, calcula la tensió mitjana i imprimeix-la.
+tensions = [4.8, 5.0, 5.1, 4.9, 5.2]
+suma = 0
+for num in tensions:
+  suma += num
+print(f"La mitjana és de {suma/len(tensions)} volts.")
 
 # Exercici 7: Corrent en resistències
 # En un circuit s'aplica una tensió de 12 V a aquestes resistències:
 # resistencies = [100, 220, 470, 1000]
 # Fent servir la llei d'Ohm (I = V / R) i un bucle for, calcula i imprimeix
 # el corrent que circula per cada resistència, en ampers.
+resistencies = [100, 220, 470, 1000]
+tensio = 12
+comptador = 0
+for num in resistencies:
+  print(f"El corrent a la resisténcia {comptador+1} és de {resistencies[comptador]/tensio:.2f} ampers.")
+  comptador += 1
 
 # Exercici 8: Mostres que superen el llindar de soroll
 # Un receptor ha mesurat aquests nivells de soroll (en dBm):
 # nivells_soroll = [-92, -85, -78, -95, -81, -88]
 # Compta, amb un bucle for, quantes mostres superen el llindar de -80 dBm
 # (és a dir, tenen un valor més gran que -80) i imprimeix el resultat.
+nivells_soroll = [-92, -85, -78, -95, -81, -88]
+limit_llindar = -80
+comptador = 0
+for num in nivells_soroll:
+  if num > limit_llindar:
+    comptador += 1
+if comptador == 1:
+  print(f"Hi ha {comptador} mostra que supera el llindar.")
+else:
+  print(f"Hi ha {comptador} mostres que superen el llindar.")
 
 # Exercici 9: Càlcul de la taxa d'error de bits
 # Compara els bits transmesos i rebuts:
@@ -55,9 +97,22 @@ numeros = [10, 20, 30, 40, 50]
 # bits_rebuts =     [1, 0, 0, 1, 0, 1, 1, 0]
 # Fent servir un bucle for i els índexs de les llistes, compta quants bits
 # són diferents. Calcula i imprimeix la taxa d'error (bits diferents / total de bits).
-
+bits_transmesos = [1, 0, 1, 1, 0, 0, 1, 0]
+bits_rebuts = [1, 0, 0, 1, 0, 1, 1, 0]
+i, diferents = 0, 0
+for bit in bits_transmesos:
+  if bits_rebuts[i] != bits_transmesos[i]:
+    diferents += 1
+  i += 1
+print(f"Hi ha {diferents} bits diferents, la taxa d'error és del {100*(diferents/len(bits_transmesos)):.2f}%")
 # Exercici 10: Període d'un senyal
 # Donades les freqüències següents, en hertzs:
 # frequencies = [50, 100, 500, 1000]
 # Fent servir un bucle for, calcula el període de cada senyal amb la fórmula
 # T = 1 / f i imprimeix cada freqüència amb el seu període en segons.
+frequencies = [50, 100, 500, 1000]
+comptador = 0
+print("Període de les fecuencies:")
+for num in frequencies:
+  print(f"T{comptador} = {1/num:.3f} segons")
+  comptador += 1
