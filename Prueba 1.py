@@ -1,12 +1,5 @@
-# Exercici 6: Comptar paraules
-# Donada la llista de paraules:
-# paraules = ["sol", "lluna", "sol", "estrella", "lluna", "sol"]
-# Crea un diccionari que indiqui quantes vegades apareix cada paraula.
-paraules = ["sol", "lluna", "sol", "estrella", "lluna", "sol"]
-comptador = {}
-for clau in paraules:
-  if clau in comptador:
-    comptador[clau] += 1
-  else:
-    comptador[clau] = 1
-print(comptador)
+llista_tupla = (0, 7, 18, 12, 26, 15, -7, 8.5, 2.1)
+llista = list(llista_tupla)
+llista_ordenada = sorted(llista)
+tupla_ordenada = tuple(llista_ordenada)
+print("LLista ordenada de menor a mayor: ", tupla_ordenada)
